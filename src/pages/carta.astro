@@ -9,7 +9,7 @@ import QRCode from 'qrcode';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Aviso from '../components/Aviso.astro';
-import logo from '../assets/brand/logo-insignia.png';
+import { temporada } from '../data/temporada';
 import { categoriasVisibles, precio, ETIQUETAS, type Platillo } from '../data/menu';
 import { negocio } from '../data/negocio';
 import { horarioAgrupado } from '../lib/horario';
@@ -77,7 +77,7 @@ const letrerosQR = (Object.keys(TEMAS) as Tema[]).map((t) => ({
       <div class="picado picado--largo" set:html={papelPicadoSVG(9)} />
 
       <header class="cabeza">
-        <Image src={logo} alt={negocio.nombre} width={320} widths={[160, 320]} sizes="160px" class="cabeza__logo" loading="eager" />
+        <Image src={temporada.logo} alt={temporada.altLogo} width={360} widths={[180, 360]} sizes="180px" class="cabeza__logo" loading="eager" style={`--escala-logo:${temporada.escalaLogo}`} />
         <div class="cabeza__texto">
           <div class="letrero">
             <span class="letrero__fondo" set:html={letreroMaderaSVG()} />
@@ -282,7 +282,7 @@ const letrerosQR = (Object.keys(TEMAS) as Tema[]).map((t) => ({
 
   /* ── Encabezado ── */
   .cabeza { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 4px 0 18px; }
-  .cabeza__logo { width: clamp(120px, 28vw, 150px); height: auto; filter: drop-shadow(0 10px 14px rgb(59 32 20 / 30%)); }
+  .cabeza__logo { width: calc(clamp(120px, 28vw, 150px) * var(--escala-logo, 1)); height: auto; filter: drop-shadow(0 10px 14px rgb(59 32 20 / 30%)); }
   .cabeza__texto { display: grid; justify-items: center; gap: 2px; }
   .letrero { position: relative; display: grid; place-items: center; min-width: min(78vw, 420px); padding: 14px clamp(34px, 9vw, 44px) 18px; }
   .letrero__fondo { position: absolute; inset: 0; z-index: -1; }
@@ -394,7 +394,8 @@ const letrerosQR = (Object.keys(TEMAS) as Tema[]).map((t) => ({
   :global(html.imprimir) .picado--corto { display: none; }
   :global(html.imprimir) .picado--largo { display: block; padding-inline: 90px; }
   :global(html.imprimir) .cabeza { flex-direction: row; text-align: left; padding-bottom: 10px; gap: 20px; }
-  :global(html.imprimir) .cabeza__logo { width: 104px; }
+  /* En impresión el logo no crece con la temporada: la hoja debe caber en una página. */
+  :global(html.imprimir) .cabeza__logo { width: 96px; }
   :global(html.imprimir) .letrero { min-width: 340px; padding: 10px 36px 14px; }
   :global(html.imprimir) .novedades { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
   :global(html.imprimir) .novedad { padding: 20px 16px 12px; }

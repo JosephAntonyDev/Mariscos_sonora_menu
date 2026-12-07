@@ -11,6 +11,7 @@ import QRCode from 'qrcode';
 import { FONT, r, textPath } from '../../scripts/brand-kit.mjs';
 import { categoriasVisibles, precio, type Categoria, type Etiqueta, type Platillo } from '../data/menu';
 import { negocio } from '../data/negocio';
+import { temporada } from '../data/temporada';
 import { horarioAgrupado } from './horario';
 import { ICONOS_CATEGORIA, MARISQUERO as M, letreroMadera, olas, papelPicado, patronCuerda } from './decoracion';
 
@@ -96,6 +97,18 @@ function fondoMar(W: number, H: number) {
     }
   }
   return s;
+}
+
+/**
+ * Logo de la temporada activa (src/data/temporada.ts) listo para componer.
+ * El logo navideño trae adornos alrededor: su caja crece para que la moneda
+ * conserve el tamaño y la posición del logo normal.
+ */
+async function logoTemporada(size: number, left: number, top: number) {
+  const caja = Math.round(size * temporada.escalaLogo);
+  const extra = (caja - size) / 2;
+  const input = await sharp(r(temporada.archivoLogo)).resize(caja, caja).png().toBuffer();
+  return { input, left: Math.round(left - extra), top: Math.round(Math.max(0, top - extra)) };
 }
 
 interface Bloque { alto: number; dibujar: (x: number, y: number) => string }
@@ -320,9 +333,8 @@ export async function renderCarta(formato: Formato, tema: Tema, urlMenu: string)
   }
 
   const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><title>${esc(negocio.nombre)}</title>${svg}</svg>`;
-  const logoBuf = await sharp(r('src/assets/brand/logo-insignia.png')).resize(logo.size, logo.size).png().toBuffer();
   return sharp(Buffer.from(doc))
-    .composite([{ input: logoBuf, left: Math.round(logo.left), top: Math.round(logo.top) }])
+    .composite([await logoTemporada(logo.size, logo.left, logo.top)])
     .png({ compressionLevel: 9, palette: true, quality: 95, effort: 8 })
     .toBuffer();
 }
@@ -376,9 +388,8 @@ export async function renderQRMesa(tema: Tema, urlMenu: string, host: string): P
   svg += path(textPath(FONT.texto, horario, { x: W / 2, y: by + 226, size: 30, align: 'center', max: W - 140 }).d, '#BFE3E3');
 
   const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><title>${esc(negocio.nombre)} · QR</title>${svg}</svg>`;
-  const logoBuf = await sharp(r('src/assets/brand/logo-insignia.png')).resize(logoSize, logoSize).png().toBuffer();
   return sharp(Buffer.from(doc))
-    .composite([{ input: logoBuf, left: Math.round(logo.left), top: Math.round(logo.top) }])
+    .composite([await logoTemporada(logoSize, logo.left, logo.top)])
     .withMetadata({ density: 300 })
     .png({ compressionLevel: 9, palette: true, quality: 95, effort: 8 })
     .toBuffer();

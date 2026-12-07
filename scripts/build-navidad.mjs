@@ -1,5 +1,5 @@
 // Logo navideño a partir del logo insignia del kit (src/assets/brand/logo-insignia.png).
-// Uso: npm run navidad  → public/marca/navidad/*
+// Uso: npm run navidad  → public/marca/navidad/* y src/assets/brand/temporadas/logo-navidad.png
 //
 // Todo lo navideño está dibujado aquí en SVG (gorro de Santa, luces, nieve, esferas
 // y hojas de acebo); el logo original no se modifica.
@@ -178,6 +178,9 @@ const maestro = await sharp({ create: { width: S, height: S, channels: 4, backgr
   .toBuffer();
 
 await fs.writeFile(`${OUT}/logo-navidad-${S}.png`, maestro);
+// Copia para el sitio cuando la temporada navideña está activa (src/data/temporada.ts).
+await fs.mkdir(r('src/assets/brand/temporadas'), { recursive: true });
+await fs.writeFile(r('src/assets/brand/temporadas/logo-navidad.png'), maestro);
 for (const size of [1024, 512, 256]) {
   await sharp(maestro).resize(size, size, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toFile(`${OUT}/logo-navidad-${size}.png`);
 }

@@ -25,6 +25,30 @@ Ejemplo, subir el aguachile a $290:
 
 Para ocultar un platillo agotado sin borrarlo: `disponible: false`.
 
+## Temporadas (Navidad ↔ normal)
+
+La temática del sitio se cambia en **una sola línea** de [`src/data/temporada.ts`](src/data/temporada.ts):
+
+```ts
+export const TEMPORADA_ACTIVA: NombreTemporada = 'navidad'; // o 'normal'
+```
+
+| | `normal` | `navidad` |
+| --- | --- | --- |
+| Logo (encabezado, carta, imágenes descargables, letrero QR y 404) | Logo insignia | Logo navideño: gorro de Santa, luces, nieve y adornos |
+| Encabezado del menú | Sin adornos | Serie de luces arriba, nieve cayendo suave y "¡Felices fiestas!" |
+
+**Regresar a la normalidad** (por ejemplo, después del 6 de enero): cambia la línea a `'normal'`, haz commit y push. Vercel republica y las imágenes de la carta se regeneran solas con el logo de siempre.
+
+**El próximo diciembre**: vuelve a ponerla en `'navidad'` y, si hay descansos, actualiza `diasCerrados` y `avisos` en [`src/data/negocio.ts`](src/data/negocio.ts).
+
+Ambas temáticas quedan guardadas en el código: no se borra nada al cambiar.
+
+- El logo navideño vive en `src/assets/brand/temporadas/logo-navidad.png` y se regenera con `npm run navidad` (también deja las descargas en `public/marca/navidad/`, visibles en `/marca`).
+- Los adornos del encabezado están en [`src/components/temporada/AdornosNavidad.astro`](src/components/temporada/AdornosNavidad.astro) (CSS y SVG, sin JavaScript; la nieve se queda quieta si el teléfono tiene activado "reducir movimiento").
+- Para agregar otra temporada (por ejemplo, fiestas patrias): añade su nombre a `NombreTemporada`, su bloque en `TEMPORADAS` con su logo y, si lleva adornos, un componente en `src/components/temporada/`.
+- En la hoja impresa el logo conserva su tamaño normal para que la carta siga cabiendo en una página.
+
 ## Carta para imprimir y compartir (`/carta`)
 
 [elchiapasonora.vercel.app/carta](https://elchiapasonora.vercel.app/carta) es la carta completa en una sola hoja:

@@ -1,7 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo-insignia.png';
 import Icono from './Icono.astro';
+import AdornosNavidad from './temporada/AdornosNavidad.astro';
+// Letra de brocha del saludo de temporada (solo se descarga si hay saludo en pantalla).
+import '@fontsource/pacifico/400.css';
+import { temporada } from '../data/temporada';
 import EstadoHorario from './EstadoHorario.tsx';
 import { negocio, waLink } from '../data/negocio';
 import { horarioAgrupado } from '../lib/horario';
@@ -10,16 +13,17 @@ const resumen = horarioAgrupado(negocio.horario)
   .map((g) => `${g.dias}: ${g.horas.toLowerCase()}`)
   .join(' · ');
 ---
-<header class="hero">
+<header class:list={['hero', `hero--${temporada.nombre}`]} style={`--escala-logo:${temporada.escalaLogo}`}>
   <div class="hero__mar" aria-hidden="true"></div>
+  {temporada.adornos && <AdornosNavidad />}
   <div class="contenedor hero__in">
     <Image
-      src={logo}
-      alt={`Logo de ${negocio.nombre}: camarón con sombrero sobre una moneda de cobre`}
+      src={temporada.logo}
+      alt={temporada.altLogo}
       class="hero__logo"
-      width={520}
-      widths={[180, 260, 360, 520]}
-      sizes="(min-width: 860px) 260px, 180px"
+      width={600}
+      widths={[210, 300, 420, 600]}
+      sizes="(min-width: 860px) 300px, 210px"
       loading="eager"
       fetchpriority="high"
     />
@@ -30,6 +34,7 @@ const resumen = horarioAgrupado(negocio.horario)
         El Chiapas Sonora
       </h1>
       <p class="hero__lema">{negocio.lema}</p>
+      {temporada.saludo && <p class="hero__saludo">{temporada.saludo}</p>}
       <EstadoHorario
         client:idle
         horario={negocio.horario}
@@ -75,13 +80,14 @@ const resumen = horarioAgrupado(negocio.horario)
     mask-image: linear-gradient(to bottom, transparent, #000 50%, transparent);
   }
   .hero__in {
+    position: relative; z-index: 1; /* por encima de la nieve */
     display: grid;
     justify-items: center;
     text-align: center;
     gap: 18px;
   }
   .hero__logo {
-    width: 180px; height: auto; aspect-ratio: 1;
+    width: calc(180px * var(--escala-logo, 1)); height: auto; aspect-ratio: 1;
     filter: drop-shadow(0 18px 28px rgb(0 0 0 / 35%));
   }
   .hero__ciudad {
@@ -101,6 +107,9 @@ const resumen = horarioAgrupado(negocio.horario)
     font-size: .38em; letter-spacing: .3em; text-transform: uppercase; color: var(--oro-claro); text-shadow: none;
   }
   .hero__lema { max-width: 36ch; margin: 12px auto 0; font-size: 1.0625rem; color: rgb(255 255 255 / 88%); }
+  /* Temporada navideña: espacio para la serie de luces y saludo de brocha */
+  .hero--navidad { padding-top: calc(clamp(28px, 6vw, 64px) + 26px); }
+  .hero__saludo { margin-top: 8px; font: 400 clamp(1.4rem, 5vw, 1.8rem)/1.2 'Pacifico', cursive; color: var(--oro-claro); text-shadow: 0 2px 0 rgb(0 0 0 / 20%); }
   .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
   .hero__carta {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px;
@@ -122,7 +131,7 @@ const resumen = horarioAgrupado(negocio.horario)
 
   @media (min-width: 860px) {
     .hero__in { grid-template-columns: auto 1fr; justify-items: start; text-align: left; gap: 48px; align-items: center; }
-    .hero__logo { width: 260px; }
+    .hero__logo { width: calc(260px * var(--escala-logo, 1)); }
     .hero__lema { margin-inline: 0; }
     .hero__ctas { justify-content: flex-start; }
   }

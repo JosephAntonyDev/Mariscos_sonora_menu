@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo-insignia.png';
+import { temporada } from '../data/temporada';
 import { negocio } from '../data/negocio';
 ---
 <Base titulo={`Página no encontrada · ${negocio.nombre}`} indexar={false}>
   <main class="nf">
-    <Image src={logo} alt="" width={320} widths={[160, 320]} sizes="160px" class="nf__logo" />
+    <Image src={temporada.logo} alt="" width={360} widths={[180, 360]} sizes="180px" class="nf__logo" />
     <h1>¡Esta página se fue con la marea!</h1>
     <p>Pero el menú sigue aquí, fresquecito.</p>
     <a class="boton boton--primario" href="/">Ver el menú</a>

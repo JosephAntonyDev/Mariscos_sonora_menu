@@ -1,0 +1,55 @@
+---
+/**
+ * Adornos de la temporada navideña para el encabezado: serie de luces arriba
+ * y copos de nieve cayendo. Solo se pintan cuando temporada.adornos = true
+ * (src/data/temporada.ts). Todo es CSS/SVG: no carga imágenes ni JavaScript.
+ */
+// Copos con posiciones fijas (mismo resultado en cada build)
+const copos = Array.from({ length: 26 }, (_, i) => {
+  const r = (n: number) => ((Math.sin((i + 1) * n) * 10000) % 1 + 1) % 1;
+  return {
+    left: (r(12.9898) * 100).toFixed(1),
+    size: (4 + r(78.233) * 6).toFixed(1),
+    dur: (9 + r(37.719) * 10).toFixed(1),
+    delay: (-r(93.989) * 18).toFixed(1),
+    drift: ((r(17.17) - 0.5) * 60).toFixed(0),
+    op: (0.45 + r(5.5) * 0.45).toFixed(2),
+  };
+});
+---
+<div class="luces" aria-hidden="true"></div>
+<div class="nieve" aria-hidden="true">
+  {copos.map((c) => (
+    <span style={`--x:${c.left}%;--t:${c.size}px;--d:${c.dur}s;--r:${c.delay}s;--m:${c.drift}px;--o:${c.op}`}></span>
+  ))}
+</div>
+
+<style>
+  /* Serie de luces: un mosaico SVG que se repite a lo ancho */
+  .luces {
+    position: absolute; top: 0; left: 0; right: 0; height: 46px; z-index: 0; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='46' viewBox='0 0 180 46'%3E%3Cpath d='M0 6Q45 26 90 6T180 6' fill='none' stroke='%231f3a24' stroke-width='2.5'/%3E%3Cg transform='translate(30 15) rotate(-12)'%3E%3Crect x='-3' y='-2' width='6' height='6' rx='1' fill='%232f3b2a'/%3E%3Cpath d='M0 3c6 0 7 7 5 12-1 3-3 5-5 5s-4-2-5-5c-2-5-1-12 5-12Z' fill='%23ff3b3b'/%3E%3C/g%3E%3Cg transform='translate(68 18) rotate(8)'%3E%3Crect x='-3' y='-2' width='6' height='6' rx='1' fill='%232f3b2a'/%3E%3Cpath d='M0 3c6 0 7 7 5 12-1 3-3 5-5 5s-4-2-5-5c-2-5-1-12 5-12Z' fill='%23ffc93c'/%3E%3C/g%3E%3Cg transform='translate(112 18) rotate(-8)'%3E%3Crect x='-3' y='-2' width='6' height='6' rx='1' fill='%232f3b2a'/%3E%3Cpath d='M0 3c6 0 7 7 5 12-1 3-3 5-5 5s-4-2-5-5c-2-5-1-12 5-12Z' fill='%233ddc6b'/%3E%3C/g%3E%3Cg transform='translate(150 15) rotate(12)'%3E%3Crect x='-3' y='-2' width='6' height='6' rx='1' fill='%232f3b2a'/%3E%3Cpath d='M0 3c6 0 7 7 5 12-1 3-3 5-5 5s-4-2-5-5c-2-5-1-12 5-12Z' fill='%233ba7ff'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 180px 46px repeat-x;
+    filter: drop-shadow(0 0 6px rgb(255 220 120 / 45%));
+    animation: titilar 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes titilar { from { filter: drop-shadow(0 0 3px rgb(255 220 120 / 30%)); } to { filter: drop-shadow(0 0 9px rgb(255 220 120 / 70%)); } }
+
+  /* Nieve */
+  .nieve { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .nieve span {
+    position: absolute; top: -12px; left: var(--x);
+    width: var(--t); height: var(--t); border-radius: 50%;
+    background: #fff; opacity: var(--o);
+    animation: caer var(--d) linear var(--r) infinite;
+  }
+  @keyframes caer {
+    from { transform: translate3d(0, -20px, 0); }
+    to { transform: translate3d(var(--m), 110vh, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .luces { animation: none; }
+    /* Copos quietos repartidos por el encabezado */
+    .nieve span { animation: none; top: calc(var(--x) * .9); }
+  }
+</style>
