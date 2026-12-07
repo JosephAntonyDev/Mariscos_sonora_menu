@@ -1,0 +1,51 @@
+---
+/**
+ * Avisos programados (src/data/negocio.ts → avisos). Se publican ocultos y un
+ * script los muestra solo entre `desde` y `hasta` con la fecha de Tuxtla, así
+ * que se encienden y apagan solos sin volver a desplegar.
+ */
+import { negocio } from '../data/negocio';
+interface Props { class?: string }
+const { class: clase } = Astro.props;
+---
+{negocio.avisos.map((a) => (
+  <aside class:list={['aviso', clase]} data-desde={a.desde} data-hasta={a.hasta} role="note" aria-label={a.titulo} hidden>
+    <span class="aviso__icono" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.4 5.6a9 9 0 0 1 0 12.8" /></svg>
+    </span>
+    <div>
+      <strong class="aviso__titulo">{a.titulo}</strong>
+      <p>{a.texto}</p>
+    </div>
+  </aside>
+))}
+
+<script>
+  import { vigente } from '../lib/horario';
+  import { negocio } from '../data/negocio';
+  document.querySelectorAll<HTMLElement>('.aviso[data-desde]').forEach((el) => {
+    el.hidden = !vigente(el.dataset.desde!, el.dataset.hasta!, negocio.zonaHoraria);
+  });
+</script>
+
+<style>
+  .aviso {
+    position: relative; z-index: 2;
+    display: flex; gap: 14px; align-items: flex-start;
+    width: min(100% - 2 * var(--gutter), var(--ancho)); margin: 0 auto;
+    padding: 16px 18px; border-radius: var(--radio);
+    background: #f5b731; color: #3b2014;
+    box-shadow: 0 14px 30px -18px rgb(59 32 20 / 60%), inset 0 0 0 2px rgb(59 32 20 / 12%);
+  }
+  .aviso[hidden] { display: none; }
+  /* En el menú se monta sobre la ola del encabezado; en la carta va arriba de la hoja. */
+  .aviso--hero { margin-top: -30px; margin-bottom: 12px; }
+  .aviso--carta { width: min(100%, 900px); margin-bottom: 18px; }
+  @media print { .aviso { display: none !important; } }
+  .aviso__icono {
+    flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+    background: #3b2014; color: #f5b731; transform: rotate(-8deg);
+  }
+  .aviso__titulo { display: block; font: 800 .8rem/1.2 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; }
+  .aviso p { margin-top: 4px; font-weight: 700; line-height: 1.45; }
+</style>

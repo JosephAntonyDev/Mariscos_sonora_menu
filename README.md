@@ -12,6 +12,7 @@ Menú web para pedir por WhatsApp. Hecho con **Astro + React + TypeScript**, des
 | --- | --- |
 | Platillos, descripciones, precios, fotos, etiquetas | [`src/data/menu.ts`](src/data/menu.ts) |
 | Teléfono, WhatsApp, horario, dirección, redes, pago | [`src/data/negocio.ts`](src/data/negocio.ts) |
+| Días de descanso (`diasCerrados`) y avisos con fechas (`avisos`) | [`src/data/negocio.ts`](src/data/negocio.ts) |
 | Colores y tipografía | [`src/styles/global.css`](src/styles/global.css) |
 
 Guarda, haz commit y push a `main`: Vercel publica la nueva versión en ~1 minuto. La URL no cambia, así que el QR impreso sigue sirviendo.
@@ -58,6 +59,7 @@ Requiere Node 20 o superior.
 
 - `brand/source/` — imágenes originales (logo y flyers).
 - `npm run brand` — regenera el kit desde el logo original: insignia PNG/WebP/SVG, logotipos vectoriales, firmas, íconos, favicon e imagen para compartir (`public/og-image.jpg`).
+- `npm run navidad` — logo navideño (gorro de Santa, luces, nieve y adornos sobre el logo insignia) y foto de perfil con fondo navideño, en `public/marca/navidad/`.
 - `npm run photos` — recorta de los flyers las fotos de los platillos (`src/assets/fotos/`). Cuando haya fotos reales, reemplaza esos archivos con el mismo nombre.
 - El kit descargable se publica en **`/marca`**.
 

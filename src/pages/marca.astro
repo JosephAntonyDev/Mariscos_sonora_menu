@@ -12,6 +12,14 @@ const insignia = [
   { nombre: 'SVG', archivo: 'svg/logo-insignia.svg', uso: 'Programas que piden SVG' },
 ];
 
+const navidad = [
+  { nombre: 'Foto de perfil 1080 px', archivo: 'perfil-navidad-1080.png', uso: 'Facebook, Instagram y WhatsApp (fondo navideño)' },
+  { nombre: 'PNG 1420 px', archivo: 'logo-navidad-1420.png', uso: 'Transparente · impresión' },
+  { nombre: 'PNG 1024 px', archivo: 'logo-navidad-1024.png', uso: 'Transparente · publicaciones' },
+  { nombre: 'PNG 512 px', archivo: 'logo-navidad-512.png', uso: 'Transparente · web y documentos' },
+  { nombre: 'WebP 1024 px', archivo: 'logo-navidad-1024.webp', uso: 'Transparente · web ligera' },
+];
+
 const variantes = [
   { id: 'color', nombre: 'Color', fondo: 'var(--papel)' },
   { id: 'relieve', nombre: 'Relieve (como el logo)', fondo: 'var(--mar-claro)' },
@@ -63,6 +71,22 @@ const paleta = [
             <li>
               <div><strong>{a.nombre}</strong><span>{a.uso}</span></div>
               <a href={`/marca/${a.archivo}`} download><Icono nombre="descarga" tam={18} /> Descargar</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-navidad">
+      <h2 id="t-navidad">Logo navideño</h2>
+      <p class="km-nota">Versión de temporada: el mismo logo con gorro de Santa, serie de luces, nieve y adornos. Para usar en diciembre como foto de perfil y en publicaciones.</p>
+      <div class="km-insignia">
+        <div class="km-vista km-vista--damero"><img src="/marca/navidad/logo-navidad-512.png" alt="Logo navideño" width="320" height="320" loading="lazy" /></div>
+        <ul class="km-archivos">
+          {navidad.map((a) => (
+            <li>
+              <div><strong>{a.nombre}</strong><span>{a.uso}</span></div>
+              <a href={`/marca/navidad/${a.archivo}`} download><Icono nombre="descarga" tam={18} /> Descargar</a>
             </li>
           ))}
         </ul>

@@ -6,6 +6,7 @@ import Destacados from '../components/Destacados.astro';
 import SeccionCarta from '../components/SeccionCarta.astro';
 import Info from '../components/Info.astro';
 import CartaBanner from '../components/CartaBanner.astro';
+import Aviso from '../components/Aviso.astro';
 import Pie from '../components/Pie.astro';
 import Pedido from '../components/Pedido.tsx';
 import '../styles/pedido.css';
@@ -43,6 +44,13 @@ const jsonLd = {
     opens: t.abre,
     closes: t.cierra ?? negocio.cierreEstimadoAgotar,
   })),
+  specialOpeningHoursSpecification: negocio.diasCerrados.map((f) => ({
+    '@type': 'OpeningHoursSpecification',
+    validFrom: f,
+    validThrough: f,
+    opens: '00:00',
+    closes: '00:00',
+  })),
   sameAs: [negocio.redes.facebook, negocio.redes.instagram],
   hasMenu: {
     '@type': 'Menu',
@@ -67,6 +75,7 @@ const jsonLd = {
 <Base jsonLd={jsonLd}>
   <a class="saltar" href="#carta">Saltar al menú</a>
   <Hero />
+  <Aviso class="aviso--hero" />
   <NavCategorias enlaces={enlaces} />
   <main id="carta">
     <Destacados />

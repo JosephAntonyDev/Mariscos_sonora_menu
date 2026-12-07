@@ -34,9 +34,10 @@ export const negocio = {
   },
 
   redes: {
-    usuario: '@MariscosElChiapasSonora',
-    facebook: 'https://www.facebook.com/MariscosElChiapasSonora',
-    instagram: 'https://www.instagram.com/MariscosElChiapasSonora',
+    /** Usuario de Instagram (se muestra en el menú y en la carta). */
+    usuario: '@mariscos_chiapassonora.tux',
+    facebook: 'https://www.facebook.com/profile.php?id=61590306013668',
+    instagram: 'https://www.instagram.com/mariscos_chiapassonora.tux/',
   },
 
   zonaHoraria: 'America/Mexico_City',
@@ -47,6 +48,27 @@ export const negocio = {
   ] satisfies Turno[],
   /** Solo para el aviso "Abierto/Cerrado" cuando el cierre es "hasta agotar". */
   cierreEstimadoAgotar: '19:00',
+
+  /**
+   * Días sin servicio (descansos, vacaciones, días festivos). Formato "AAAA-MM-DD".
+   * Esos días el menú dice "Cerrado" y el "abrimos el…" se los salta.
+   * Se pueden dejar aunque ya hayan pasado: solo cuentan los días futuros.
+   */
+  diasCerrados: ['2026-12-12', '2026-12-17', '2026-12-18', '2026-12-19'] as readonly string[],
+
+  /**
+   * Avisos que aparecen arriba del menú y en la carta, solo entre `desde` y
+   * `hasta` (ambos incluidos, hora de Tuxtla). Fuera de esas fechas se ocultan solos.
+   */
+  avisos: [
+    {
+      desde: '2026-12-01',
+      hasta: '2026-12-19',
+      titulo: 'Aviso importante',
+      texto:
+        'Los días 12, 17, 18 y 19 de diciembre nos tomamos un descanso y no estaremos atendiendo. Retomamos labores el 24, 25 y 26 de diciembre. ¡Gracias por su preferencia!',
+    },
+  ] as readonly { desde: string; hasta: string; titulo: string; texto: string }[],
 
   domicilio: {
     disponible: true,

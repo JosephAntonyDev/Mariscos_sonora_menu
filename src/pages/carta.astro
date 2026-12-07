@@ -8,6 +8,7 @@ import { Image } from 'astro:assets';
 import QRCode from 'qrcode';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
+import Aviso from '../components/Aviso.astro';
 import logo from '../assets/brand/logo-insignia.png';
 import { categoriasVisibles, precio, ETIQUETAS, type Platillo } from '../data/menu';
 import { negocio } from '../data/negocio';
@@ -70,6 +71,7 @@ const letrerosQR = (Object.keys(TEMAS) as Tema[]).map((t) => ({
   </div>
 
   <main class="lienzo">
+    <Aviso class="aviso--carta" />
     <article class="hoja" aria-labelledby="carta-titulo">
       <div class="picado picado--corto" set:html={papelPicadoSVG(5)} />
       <div class="picado picado--largo" set:html={papelPicadoSVG(9)} />

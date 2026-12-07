@@ -7,20 +7,25 @@ interface Props {
   horario: readonly Turno[];
   zona: string;
   cierreAgotar: string;
+  /** Días de descanso "AAAA-MM-DD". */
+  cerrados?: readonly string[];
   /** Texto que se ve antes de calcular el estado (y sin JavaScript). */
   resumen: string;
 }
 
+// Constante para que el valor por defecto no cambie en cada render (dependencia del efecto).
+const SIN_CERRADOS: readonly string[] = [];
+
 /** Línea "Abierto / Cerrado" calculada con la hora de Tuxtla, no la del visitante. */
-export default function EstadoHorario({ horario, zona, cierreAgotar, resumen }: Props) {
+export default function EstadoHorario({ horario, zona, cierreAgotar, cerrados = SIN_CERRADOS, resumen }: Props) {
   const [estado, setEstado] = useState<Estado | null>(null);
 
   useEffect(() => {
-    const calcular = () => setEstado(estadoActual(horario, zona, cierreAgotar));
+    const calcular = () => setEstado(estadoActual(horario, zona, cierreAgotar, cerrados));
     calcular();
     const id = window.setInterval(calcular, 60_000);
     return () => window.clearInterval(id);
-  }, [horario, zona, cierreAgotar]);
+  }, [horario, zona, cierreAgotar, cerrados]);
 
   // "Cerrado · abrimos el jueves…" → etiqueta en negritas + detalle
   const [etiqueta, ...resto] = (estado?.texto ?? '').split(' · ');
